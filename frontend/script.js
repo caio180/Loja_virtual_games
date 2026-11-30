@@ -96,7 +96,7 @@ const btnFecharModal2 = document.getElementById("fechar-modal2");
 const modalFinalizarCompra = document.getElementById("modal-finalizar-compra");
 const btnFecharModal3 = document.getElementById("fechar-modal3");
 const btnFinalizarCompra = document.getElementById("finalizar-compra2");
-const btnFinalizarCompra1 = document.getElementById("finalizar-compra1");
+const btnFinalizarCompra1 = document.getElementById("finalizar-compra");
 
 let carrinho = [];
 
@@ -218,9 +218,16 @@ modalFinalizarCompra.addEventListener("click", function(event) {
     }
 });
 
-btnFinalizarCompra.addEventListener("click", function() {
-    modalFinalizarCompra.classList.remove("escondido");
+btnFinalizarCompra1.addEventListener('click', function() {
+    modalCarrinho.classList.add('escondido');
+    modalFinalizarCompra.classList.remove('escondido');
 });
+
+btnFinalizarCompra.addEventListener('click', function() {
+    alert('Compra realizada com sucesso!');
+    modalFinalizarCompra.classList.add('escondido');
+});
+
 
 btnFecharModal3.addEventListener("click", function(event) {
     modalFinalizarCompra.classList.add("escondido");
