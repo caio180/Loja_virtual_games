@@ -97,6 +97,8 @@ const modalFinalizarCompra = document.getElementById("modal-finalizar-compra");
 const btnFecharModal3 = document.getElementById("fechar-modal3");
 const btnFinalizarCompra = document.getElementById("finalizar-compra2");
 const btnFinalizarCompra1 = document.getElementById("finalizar-compra");
+const nomeNaPagina = document.getElementById("usuario");
+const nomeDigitado = document.getElementById("nome_usuario");
 
 let carrinho = [];
 
@@ -125,7 +127,6 @@ function adicionarAoCarrinho(jogo) {
     atualizarCarrinho();
 }
 
-// NOVA FUNÇÃO: Diminui 1 unidade ou remove o item se chegar a 0
 function removerDoCarrinho(nomeJogo) {
   const index = carrinho.findIndex(function(item) {
     return item.nome === nomeJogo;
@@ -149,7 +150,6 @@ function atualizarCarrinho() {
   contadorCarrinhoEl.textContent = totalItens;
   containerItensCarrinho.innerHTML = "";
 
-    // Exibe a mensagem novamente se o carrinho ficar vazio
   if (carrinho.length === 0) {
     containerItensCarrinho.innerHTML = "<p>Seu carrinho está vazio.</p>";
     totalCarrinhoEl.textContent = "R$ 0,00";
@@ -160,7 +160,6 @@ function atualizarCarrinho() {
     const itemCarrinho = document.createElement("div");
     itemCarrinho.classList.add("item-carrinho");
 
-    // Botão posicionado logo antes (à esquerda) do span de Preço
     itemCarrinho.innerHTML = `
       <span>${item.nome}</span>
       <span>Quantidade: ${item.quantidade}</span>
@@ -168,7 +167,6 @@ function atualizarCarrinho() {
       <span>Preço: R$ ${(item.preco * item.quantidade).toFixed(2).replace(".", ",")}</span>
     `;
 
-    // Evento de clique para remover o item
     const btnRemover = itemCarrinho.querySelector(".btn-remover");
     btnRemover.addEventListener("click", function() {
       removerDoCarrinho(item.nome);
