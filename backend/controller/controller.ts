@@ -5,9 +5,9 @@ class CatalogController{
     constructor() {
 
     }
-    async BuscarJogos(req: Request, res: Response) {
+    BuscarJogos(req: Request, res: Response) {
         const jogos_d = new Model();
-        const jogos = await jogos_d.JogosDisponiveis();
+        const jogos = jogos_d.JogosDisponiveis();
         res.send(jogos);
     }
     BuscarJogosId(req: Request, res: Response){
