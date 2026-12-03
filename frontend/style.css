@@ -152,7 +152,8 @@ header p {
 }
 
 #filtro-estoque,
-#filtro-plataforma {
+#filtro-plataforma,
+#cartao {
   background-color: #191d27;
   color: #c5c8d0;
   border: 1px solid #ff6b00;
