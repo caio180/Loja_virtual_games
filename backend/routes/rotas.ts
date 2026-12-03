@@ -1,5 +1,5 @@
 import { Router } from "express";
-import CatalogController from "../controller/controller";
+import CatalogController from "../controller/controller.js";
 const busca = new CatalogController
 const router = Router();
 
