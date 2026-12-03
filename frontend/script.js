@@ -99,6 +99,8 @@ const btnFinalizarCompra = document.getElementById("finalizar-compra2");
 const btnFinalizarCompra1 = document.getElementById("finalizar-compra");
 const nomeNaPagina = document.getElementById("usuario");
 const nomeDigitado = document.getElementById("nome_usuario");
+const senhaDigitada = document.getElementById("senha_usuario");
+const btnFinalizarLogin = document.getElementById("finalizar-login");
 
 let carrinho = [];
 
@@ -229,6 +231,22 @@ btnFinalizarCompra.addEventListener('click', function() {
 
 btnFecharModal3.addEventListener("click", function(event) {
     modalFinalizarCompra.classList.add("escondido");
+});
+
+btnFinalizarLogin.addEventListener("click", function(event) {
+    const nome = nomeDigitado.value.trim();
+    const senha = senhaDigitada.value.trim();
+
+    if (nome !== "" && senha !== "") {
+        if(nomeNaPagina) {
+            nomeNaPagina.textContent = nome;
+        }
+
+        alert('Login realizado!');
+        modalPerfil.classList.add('escondido');
+    } else {
+        alert('Os campos nome e senha precisam ser preenchidos para avançar!');
+    }
 });
 
 function renderizarJogos(lista) {
