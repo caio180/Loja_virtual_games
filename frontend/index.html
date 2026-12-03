@@ -126,13 +126,13 @@
             </div>
 
             <div class="modal-body">
-                <div id="nome_usuario" class="campo-login">
-                    <pan>👤</pan>
-                    <input type="text" placeholder="Ex.: Murilo123">
+                <div class="campo-login">
+                    <span>👤</span>
+                    <input id="nome_usuario" type="text" placeholder="Ex.: Murilo123">
                 </div>
-                <div id="senha_usuario" class="campo-login">
+                <div class="campo-login">
                     <span>🔒</span>
-                    <input type="password" placeholder="Ex.: 123456">
+                    <input id="senha_usuario" type="password" placeholder="Ex.: 123456">
                 </div>
             </div>
 
@@ -156,10 +156,35 @@
             </div>
 
             <div class="modal-body">
-                <p>Qual a forma de pagamento:</p>
-                <p>💳 Cartão de crédito</p>
-                <p>🟣 Pix</p>
-                <p>CEP: <input type="text" placeholder="Ex.: 12345-678"></p>
+                    <label for="cartao">Escolha o banco/cartão:</label>
+                    <select id="cartao">
+                        <option value="Nubank">Nubank</option>
+                        <option value="C6 Bank">C6 Bank</option>
+                        <option value="Mercado Pago">Mercado Pago</option>
+                        <option value="PicPay">PicPay</option>
+                        <option value="PagBank">PagBank</option>
+                        <option value="Itaú">Itaú</option>
+                        <option value="Bradesco">Bradesco</option>
+                        <option value="Santander">Santander</option>
+                        <option value="Banco do Brasil">Banco do Brasil (Ourocard)</option>
+                        <option value="Caixa">Caixa</option>
+                        <option value="BTG Pactual">BTG Pactual</option>
+                        <option value="Will Bank">Will Bank</option>
+                        <option value="Magalu">Magalu</option>
+                    </select>
+
+                    <div id="cep">
+                        <span>CEP para entrega:</span>
+                        <input 
+                            type="text" 
+                            id="input-cep" 
+                            name="cep"
+                            placeholder="Ex.: 12345-678" 
+                            maxlength="9" 
+                            inputmode="numeric"
+                            required
+                        >
+                    </div>
             </div>
 
             <div class="modal-footer">
