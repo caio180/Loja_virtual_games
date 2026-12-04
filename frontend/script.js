@@ -101,6 +101,7 @@ const nomeNaPagina = document.getElementById("usuario");
 const nomeDigitado = document.getElementById("nome_usuario");
 const senhaDigitada = document.getElementById("senha_usuario");
 const btnFinalizarLogin = document.getElementById("finalizar-login");
+const cepDigitado = document.getElementById("input-cep");
 
 let carrinho = [];
 
@@ -224,8 +225,23 @@ btnFinalizarCompra1.addEventListener('click', function() {
 });
 
 btnFinalizarCompra.addEventListener('click', function() {
-    alert('Compra realizada com sucesso!');
-    modalFinalizarCompra.classList.add('escondido');
+    const usuarioAtual = nomeNaPagina.textContent.trim();
+    const cepAtual = cepDigitado.value.trim();
+
+    if (usuarioAtual === 'Faça login') {
+        alert('É necessário estar logado para efetuar a compra!');
+        modalFinalizarCompra.classList.add('escondido');
+        modalPerfil.classList.remove('escondido');
+    } else if (cepAtual === '' || cepAtual.length < 9) {
+        alert('É necessário digitar o CEP corretamente (ex.: 12345-678) para efetuar a compra!');
+    } else {
+        alert('Compra realizada com sucesso!');
+        modalFinalizarCompra.classList.add('escindido');
+
+        carrinho = [];
+        atualizarCarrinho();
+        cepDigitado.value = '';
+    }
 });
 
 
