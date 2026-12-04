@@ -24,7 +24,7 @@ class CatalogController{
             res.status(400).send({message: "Todos os campos são obrigatórios."})
             return;
         }
-        res.send({message: "Jogo criado com sucesso."})
+        res.send({message: "Jogo postado com sucesso."})
     }
 }
 export default CatalogController;
