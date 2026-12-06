@@ -1,30 +1,25 @@
 import type { Request, Response } from "express";
 import Model from "../model/model.js";
+import { error } from "console";
 
 class CatalogController{
     constructor() {
 
     }
     BuscarJogos(req: Request, res: Response) {
+       try {
         const jogos_d = new Model();
         const jogos = jogos_d.JogosDisponiveis();
-        res.send(jogos);
-    }
-    BuscarJogosId(req: Request, res: Response){
-        const id = Number(req.params.id)
-        const jogos_id = new Model();
-        res.send(jogos_id.PegarJogosId(id))
-    }
-    PostarJogo(req: Request, res: Response){
-        const jogo = req.body;
-        const criar_jogo = new Model();
-        criar_jogo.PostarJogo(jogo);
 
-        if(!jogo.nome || !jogo.preco || !jogo.estoque || !jogo.plataforma || !jogo.genero || !jogo.formato){
-            res.status(400).send({message: "Todos os campos são obrigatórios."})
-            return;
-        }
-        res.send({message: "Jogo criado com sucesso."})
+        return res.status(200).json({
+            message: 'Jogos listados',
+            jogos
+        });
+    } catch (err) {
+        const message = err instanceof Error ? err.message : 'Erro ao listar os jogos';
+        return res.status(500).json({ error: message });
+    }
+
     }
 }
 export default CatalogController;
