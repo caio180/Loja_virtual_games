@@ -7,7 +7,9 @@ const app = express();
 const porta = process.env.PORT;
 
 app.use(express.json());
-app.use(cors());
+app.use(cors({
+    origin: process.env.URL_ORIGIN
+}));
 
 app.get('/', (req, res) =>{
     res.send('API Funcionando');
